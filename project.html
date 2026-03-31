@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Обучение с ИИ</title>
+<style>
+  /* Общие стили */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9fafc; /* очень светлый теплый фон */
+    color: #333;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Заголовок */
+  header {
+    background-color: #009688; /* яркий синий-зеленый */
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 2em;
+  }
+
+  /* Основная секция */
+  section {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff8f0; /* теплый кремово-карамельный цвет */
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* Заголовки внутри секции */
+  h2 {
+    color: #00796b; /* более темный зеленый */
+    margin-top: 0;
+  }
+
+  /* Описание */
+  .description {
+    font-size: 1.2em;
+  }
+
+  /* Чат */
+  #chatBox {
+    border: 2px solid #009688; /* синий-зеленый */
+    border-radius: 8px;
+    padding: 10px;
+    height: 350px;
+    overflow-y: auto;
+    background-color: #f1f8e9; /* светлый зеленый */
+  }
+
+  /* Ввод */
+  #userInput {
+    padding: 12px;
+    width: 100%;
+    border: 2px solid #009688;
+    border-radius: 8px;
+    font-size: 1em;
+  }
+
+  /* Кнопка */
+  button {
+    padding: 12px 24px;
+    font-size: 1em;
+    background-color: #009688;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  button:hover {
+    background-color: #00796b;
+  }
+
+  /* Адаптивность */
+  @media(max-width: 600px) {
+    section {
+      padding: 15px;
+    }
+    button {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Обучение языкам с ИИ</h1>
+</header>
+
+<section>
+  <h2>Практикуйте разговор с виртуальным помощником</h2>
+  <div class="description">
+    Введите ваше сообщение ниже и начните диалог! ИИ поможет исправить ошибки и даст советы.
+  </div>
+  <div id="chatBox"></div>
+  <input type="text" id="userInput" placeholder="Введите ваш вопрос или ответ..." />
+  <button onclick="sendMessage()">Отправить</button>
+</section>
+
+<script>
+  const chatBox = document.getElementById('chatBox');
+
+  function appendMessage(sender, text) {
+    const msg = document.createElement('div');
+    msg.innerHTML = `<strong>${sender}:</strong> ${text}`;
+    msg.style.marginBottom = '10px';
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('userInput');
+    const text = input.value.trim();
+    if (text === '') return;
+    appendMessage('Вы', text);
+    input.value = '';
+
+    // Имитация ответа ИИ (в будущем можно подключить API)
+    setTimeout(() => {
+      const reply = generateResponse(text);
+      appendMessage('ИИ', reply);
+    }, 1000);
+  }
+
+  function generateResponse(text) {
+    // Здесь должна быть логика обращения к реальному ИИ
+    return 'Спасибо за сообщение! Продолжайте и спрашивайте что угодно.';
+  }
+</script>
+
+</body>
+</html>
